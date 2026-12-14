@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --kitty-bg: #FAF8F5;
+  --kitty-surface: #FFFFFF;
+  --kitty-border: #E8E4DF;
+  --kitty-text: #1F242D;
+  --kitty-muted: #5A6577;
+}
+
+html,
+body {
+  background-color: var(--kitty-bg);
+  color: var(--kitty-text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.kitty-banner-gradient {
+  background: linear-gradient(135deg, #FFF3CC 0%, #FFD8BE 48%, #FAD2D8 100%);
+  color: #1F242D;
+}
+
+.kitty-primary-gradient {
+  background: linear-gradient(135deg, #F59E6C 0%, #EB6F6F 100%);
+  color: #FFFFFF;
+}
+
+.kitty-primary-gradient:hover {
+  filter: brightness(0.97);
+}
+
+.kitty-primary-gradient:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Regras de impressao futura (bobina 58mm / 80mm ou folha limpa) */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-receipt {
+    display: block !important;
+    width: 100%;
+    max-width: 80mm;
+    margin: 0 auto;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11pt;
+    color: #000000;
+  }
+}
